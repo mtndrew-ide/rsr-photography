@@ -1,0 +1,332 @@
+---
+# (The two lines of dashes above and below tell GitHub Pages to fill in
+#  this template. Leave them in place.)
+# "none" = use this page exactly as written, without wrapping it in
+# GitHub's default theme.
+layout: none
+---
+<!DOCTYPE html>
+{% raw %}
+<!--
+  =====================================================================
+  RSR PHOTOGRAPHY: index.html (the page TEMPLATE)
+  ---------------------------------------------------------------------
+  The words, photos and links are NOT typed in this file anymore.
+  They live in _data/site.yml, which the admin page edits. This file
+  says WHERE each piece goes, and GitHub Pages fills them in when it
+  builds the site.
+    - How things LOOK is in css/style.css
+    - How things BEHAVE is in js/main.js
+
+  TEMPLATE TAGS YOU'LL SEE (this language is called "Liquid")
+  (This note sits inside a "raw" block so the example tags below are
+   shown as plain text instead of being run.)
+    {{ d.home.headline }}     Insert a value from _data/site.yml.
+                              (d is short for "the content file", so this
+                              is the "headline" under "home".)
+    | escape                  Makes text safe to put in a web page.
+    {% for x in list %}...{% endfor %}
+                              Repeat the inside once for each item in a list.
+    {% if ... %}...{% endif %}
+                              Only include the inside if something is true.
+    {% assign name = ... %}   Give something a short name to use below.
+
+  HOW TO READ HTML
+    <tag> ... </tag>   A tag wraps a piece of content: <p>Hello</p> is a paragraph.
+    class="name"       A label the CSS uses to style it (.name in style.css).
+    id="name"          A unique name. The menu uses ids: href="#about" jumps to id="about".
+    Comments start with "less-than, exclamation, dash, dash" and end with
+    "dash, dash, greater-than", like this note. Browsers ignore them.
+
+  The page is one long scroll, in this order:
+    HEADER → HOME → ABOUT → SERVICES → PORTFOLIO → CONTACT
+  =====================================================================
+-->
+{% endraw %}
+{%- assign d = site.data.site -%}
+{%- comment -%}
+  PHOTO PATHS: the admin page saves paths like "/images/photo.jpg".
+  The filters below turn that into "images/photo.jpg" (no leading slash),
+  which works no matter what the GitHub repository is called.
+{%- endcomment -%}
+<html lang="en">
+
+<!-- ===================================================================
+     HEAD: settings for the page. Nothing in here shows up on screen.
+     =================================================================== -->
+<head>
+  <meta charset="utf-8">  <!-- lets the page use any character (é, ’, emoji…) -->
+  <!-- Makes the site fit phone screens instead of showing a shrunken desktop page -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ d.site.tab_title | escape }}</title>  <!-- browser tab text -->
+  <meta name="description" content="{{ d.site.description | escape }}">  <!-- Google summary -->
+
+  <!-- FONTS from Google Fonts (they only load with internet). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Island+Moments&amp;family=Inter:wght@400;700&amp;family=Timmana&amp;family=Forum&amp;family=Lato&amp;family=Montserrat&amp;family=Poppins:ital,wght@0,600;1,400&amp;family=Raleway&amp;family=Lora&amp;family=Radley&amp;family=Montserrat+Alternates&amp;family=Nanum+Myeongjo&amp;display=swap" rel="stylesheet">
+
+  <!-- Connects this page to the stylesheet (all the looks) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ===================================================================
+       HEADER: logo and menu, pinned to the top of the screen
+       =================================================================== -->
+  <header class="site-header">
+    <!-- LOGO: click it to go back to the top -->
+    <a class="logo" href="#home" aria-label="{{ d.site.tab_title | escape }} home">{{ d.site.logo | escape }}</a>
+
+    <nav aria-label="Main">
+      <!-- ☰ button: only appears on phones -->
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      </button>
+
+      <!-- MENU LINKS: each href="#..." jumps to the section with that id.
+           js/main.js moves the white underline (aria-current) as you scroll. -->
+      <ul class="nav-list">
+        <li><a href="#home" aria-current="true">{{ d.menu.home | escape }}</a></li>
+        <li><a href="#about">{{ d.menu.about | escape }}</a></li>
+        <li><a href="#services">{{ d.menu.services | escape }}</a></li>
+        <li><a href="#portfolio">{{ d.menu.portfolio | escape }}</a></li>
+        <li><a href="#contact">{{ d.menu.contact | escape }}</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main>
+
+    <!-- ===================================================================
+         HOME: the big photo with the name on top
+         =================================================================== -->
+    {%- assign img = d.home.image | prepend: "/" | replace: "//", "/" | remove_first: "/" %}
+    <section id="home" class="hero" aria-label="Home" style="background-image: url('{{ img }}');">
+
+      <!-- LEFT SIDEBAR: line, three icons, line -->
+      <aside class="social" aria-label="Social media">
+        <span class="line" aria-hidden="true"></span>
+        <ul>
+          <!-- Icon 1 (picture) -->
+          <li><a href="{{ d.links.gallery | escape }}" aria-label="Photo gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="M21 15l-5-5L5 21"></path></svg></a></li>
+          <!-- Icon 2 (YouTube); target="_blank" opens a new tab -->
+          <li><a href="{{ d.links.youtube | escape }}" target="_blank" rel="noopener" aria-label="YouTube (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="M10 9l5 3-5 3z"></path></svg></a></li>
+          <!-- Icon 3 (Instagram) -->
+          <li><a href="{{ d.links.instagram | escape }}" target="_blank" rel="noopener" aria-label="Instagram (opens in a new tab)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.75" fill="currentColor"></circle></svg></a></li>
+        </ul>
+        <span class="line" aria-hidden="true"></span>
+      </aside>
+
+      <!-- The big headline (the CSS makes it ALL CAPS) -->
+      <div class="hero-text">
+        <h1>{{ d.home.headline | escape }}</h1>
+        <p>{{ d.home.subtitle | escape }}</p>
+      </div>
+    </section>
+
+
+    <hr class="divider"> <!-- DIVIDER: thin line between sections (style: .divider in style.css) -->
+
+
+    <!-- ===================================================================
+         ABOUT: big photo with the intro, then text columns
+         =================================================================== -->
+    {%- assign img = d.about.image | prepend: "/" | replace: "//", "/" | remove_first: "/" %}
+    <section id="about" aria-label="About">
+      <!-- The photo box. "background-position" comes from the
+           "which part stays in view" setting (top / center / bottom). -->
+      <div class="about-photo" role="img" aria-label="Photo of the photographer"
+           style="background-image: url('{{ img }}'); background-position: center {{ d.about.image_focus | default: 'bottom' }};">
+        <div class="about-intro">
+          <h2>{{ d.about.heading | escape }}</h2>
+          <p>{{ d.about.intro | escape }}</p>  <!-- line breaks are kept (white-space: pre-line) -->
+        </div>
+      </div>
+
+      <!-- TEXT COLUMNS: one for each item under about → columns -->
+      <div class="about-columns">
+        {%- for col in d.about.columns %}
+        <div>
+          <h3>{{ col.title | escape }}</h3>
+          <p>{{ col.text | escape }}</p>
+        </div>
+        {%- endfor %}
+      </div>
+    </section>
+
+
+    <hr class="divider">
+
+
+    <!-- ===================================================================
+         SERVICES: intro box, then three packages.
+         Each "Book a session" button jumps to the Contact form and fills
+         in the package name (js/main.js, part 5).
+         =================================================================== -->
+    <section id="services" aria-labelledby="services-title">
+      <div class="svc-wrap"> <!-- the centered column everything sits in -->
+
+        <!-- INTRO BOX -->
+        <div class="svc-intro">
+          <h2 id="services-title">{{ d.services.heading | escape }}</h2>
+          <p>{{ d.services.intro | escape }}</p>
+        </div>
+
+        <!-- ROW: package 1 (left) + package 2 (right) -->
+        <div class="svc-row">
+
+          <!-- PACKAGE 1: text and button on top of the photo -->
+          {%- assign p = d.services.package_1 %}
+          {%- assign img = p.image | prepend: "/" | replace: "//", "/" | remove_first: "/" %}
+          <article class="svc-card svc-pro" style="background-image: url('{{ img }}'); background-position: center {{ p.image_focus | default: 'center' }};">
+            <h3 class="svc-name">{{ p.name | escape }}</h3>
+            <p class="svc-price">{{ p.price | escape }}</p>
+            <p class="svc-desc">{{ p.description | escape }}</p>
+            <a class="svc-book" href="#contact" data-package="{{ p.name | escape }}">{{ d.services.button | escape }}</a>
+          </article>
+
+          <!-- PACKAGE 2: teal panel with two photos -->
+          {%- assign p = d.services.package_2 %}
+          <article class="svc-card svc-casual">
+            <h3 class="svc-name">{{ p.name | escape }}</h3>
+            <p class="svc-price">{{ p.price | escape }}</p>
+            {%- assign img = p.image_top | prepend: "/" | replace: "//", "/" | remove_first: "/" %}
+            <img class="svc-photo-a" src="{{ img }}" alt="{{ p.image_top_description | escape }}" loading="lazy">  <!-- top-right photo -->
+            {%- assign img = p.image_bottom | prepend: "/" | replace: "//", "/" | remove_first: "/" %}
+            <img class="svc-photo-b" src="{{ img }}" alt="{{ p.image_bottom_description | escape }}" loading="lazy">  <!-- bottom-left photo -->
+            <p class="svc-desc">{{ p.description | escape }}</p>
+            <a class="svc-book" href="#contact" data-package="{{ p.name | escape }}">{{ d.services.button | escape }}</a>
+          </article>
+        </div>
+
+        <!-- PACKAGE 3: wide photo card -->
+        {%- assign p = d.services.package_3 %}
+        {%- assign img = p.image | prepend: "/" | replace: "//", "/" | remove_first: "/" %}
+        <article class="svc-card svc-grad" style="background-image: url('{{ img }}'); background-position: center {{ p.image_focus | default: 'center' }};">
+          <h3 class="svc-name">{{ p.name | escape }}</h3>
+          <p class="svc-price">{{ p.price | escape }}</p>
+          {%- if p.note and p.note != "" %}
+          <p class="svc-note">{{ p.note | escape }}</p>  <!-- only shown if the note isn't empty -->
+          {%- endif %}
+          <p class="svc-desc">{{ p.description | escape }}</p>
+          <a class="svc-book" href="#contact" data-package="{{ p.name | escape }}">{{ d.services.button | escape }}</a>
+        </article>
+      </div>
+    </section>
+
+
+    <hr class="divider">
+
+
+    <!-- ===================================================================
+         PORTFOLIO: category filter buttons + the photo wall.
+         Built from portfolio → categories → photos in _data/site.yml,
+         so it shows exactly as many photos as are listed (no empty spots).
+         =================================================================== -->
+    <section id="portfolio" aria-label="Portfolio">
+      <h2 class="section-title">{{ d.portfolio.heading | escape }}</h2>
+
+      {%- comment -%} Count the categories that actually have photos {%- endcomment -%}
+      {%- assign filled = 0 -%}
+      {%- for cat in d.portfolio.categories -%}
+        {%- assign n = 0 -%}
+        {%- for ph in cat.photos -%}{%- if ph.image and ph.image != "" -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+        {%- if n > 0 -%}{%- assign filled = filled | plus: 1 -%}{%- endif -%}
+      {%- endfor %}
+
+      <!-- FILTER BUTTONS: "All", then one per category that has photos.
+           (Hidden entirely if there's only one category.) -->
+      {%- if filled > 1 %}
+      <div class="filters" role="group" aria-label="Filter photos by category">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">{{ d.portfolio.all_label | escape }}</button>
+        {%- for cat in d.portfolio.categories %}
+          {%- assign n = 0 -%}
+          {%- for ph in cat.photos -%}{%- if ph.image and ph.image != "" -%}{%- assign n = n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+          {%- if n > 0 %}
+        <button class="filter-btn" type="button" data-filter="cat-{{ forloop.index }}" aria-pressed="false">{{ cat.name | escape }}</button>
+          {%- endif %}
+        {%- endfor %}
+      </div>
+      {%- endif %}
+
+      <!-- THE PHOTO WALL. Each button is one photo; data-cat says which
+           category it belongs to (used by the filter buttons). -->
+      <div class="gallery">
+        {%- for cat in d.portfolio.categories %}
+          {%- assign catnum = forloop.index %}
+          {%- for ph in cat.photos %}
+            {%- if ph.image and ph.image != "" %}
+              {%- assign img = ph.image | prepend: "/" | replace: "//", "/" | remove_first: "/" %}
+        <button class="gallery-item" type="button" data-cat="cat-{{ catnum }}" aria-label="View full screen: {{ ph.description | default: 'photo' | escape }}"><img src="{{ img }}" alt="{{ ph.description | escape }}" loading="lazy"></button>
+            {%- endif %}
+          {%- endfor %}
+        {%- endfor %}
+      </div>
+    </section>
+
+
+    <hr class="divider">
+
+
+    <!-- ===================================================================
+         CONTACT: photo on the left, message form on the right
+         =================================================================== -->
+    {%- assign c = d.contact %}
+    {%- assign img = c.image | prepend: "/" | replace: "//", "/" | remove_first: "/" %}
+    <section id="contact" class="contact" aria-label="Contact">
+      <img class="contact-photo" src="{{ img }}" alt="{{ c.image_description | escape }}" loading="lazy">
+
+      <!-- THE FORM. data-formspree-id comes from contact → formspree_id.
+           novalidate lets our own code show friendlier error messages. -->
+      <form class="contact-form" data-formspree-id="{{ c.formspree_id | escape }}" novalidate>
+        <h2>{{ c.heading | escape }}</h2>
+
+        <!-- Each .field = a label + a box. for="..." matches id="..." so
+             clicking the label puts the cursor in the box.
+             "required" means it can't be left empty. -->
+        <div class="field">
+          <label for="name">{{ c.name_label | escape }}</label>
+          <input id="name" name="name" type="text" placeholder="{{ c.name_placeholder | escape }}" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">{{ c.email_label | escape }}</label>
+          <input id="email" name="email" type="email" placeholder="{{ c.email_placeholder | escape }}" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="phone">{{ c.phone_label | escape }}</label>
+          <input id="phone" name="phone" type="tel" placeholder="{{ c.phone_placeholder | escape }}" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="message">{{ c.message_label | escape }}</label>
+          <textarea id="message" name="message" placeholder="{{ c.message_placeholder | escape }}" required></textarea>
+        </div>
+
+        <button class="send-btn" type="submit">{{ c.button | escape }}</button>
+        <!-- "Sending…", "Thanks!" or error messages appear here (js/main.js) -->
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+
+  <!-- ===================================================================
+       FULL-SCREEN PHOTO VIEWER ("lightbox"): hidden until a portfolio
+       photo is clicked. js/main.js fills in the photo and the counter.
+       =================================================================== -->
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lb-btn lb-prev" type="button" aria-label="Previous photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+    <figure>
+      <img src="" alt="">
+      <figcaption></figcaption>
+    </figure>
+    <button class="lb-btn lb-next" type="button" aria-label="Next photo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+    <button class="lb-btn lb-close" type="button" aria-label="Close viewer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button>
+  </div>
+
+  <!-- Loads the behavior (menu, underline, filters, viewer, form) -->
+  <script src="js/main.js"></script>
+</body>
+</html>
