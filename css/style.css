@@ -1,0 +1,844 @@
+/* =====================================================================
+   RSR PHOTOGRAPHY: style.css
+   ---------------------------------------------------------------------
+   This file controls how everything LOOKS: colors, fonts, sizes,
+   spacing and layout. (The words and photos are in index.html.)
+
+   HOW TO READ CSS
+     .hero { ... }        A "rule". The part before { picks WHAT to style
+                          (.hero = anything with class="hero" in the HTML).
+                          The lines inside say HOW to style it.
+     color: #ffffff;      One setting: "property: value;"
+     Comments start with a slash and a star, and end with a star and a
+     slash, like the text you're reading now. Browsers ignore them.
+
+   UNITS YOU'LL SEE
+     px     pixels (a fixed size)
+     %      a percentage of the space available
+     vh     % of the screen's height (100vh = full screen tall)
+     vw     % of the screen's width
+     clamp(min, ideal, max)  a size that grows with the screen but
+                             never goes below min or above max
+
+   COLORS
+     #ffffff               hex color (white). Search "color picker" on
+                           Google to get the code for any color.
+     rgba(72,136,78,0.5)   red, green, blue (0–255), then opacity
+                           (0 = invisible, 1 = solid)
+
+   TIP: make a change, save, then refresh the browser to see it.
+   ===================================================================== */
+
+
+/* =====================================================================
+   SITE-WIDE SETTINGS
+   Change a value here and it changes everywhere it's used.
+   Anything written as var(--name) elsewhere in this file uses these.
+   ===================================================================== */
+:root {
+  --white: #ffffff;                        /* main text color */
+  --page-dark: #1a1a1a;                    /* page background (dark grey) */
+  --header-green: rgba(72, 136, 78, 0.5);  /* the see-through green header bar */
+  --form-box: rgba(81, 81, 81, 0.25);      /* the grey panel behind the contact form */
+  --input-line: #a7a4a4;                   /* outline of the contact form boxes */
+  --divider-color: rgba(255, 255, 255, 0.3); /* the lines between sections */
+
+  --header-height: 83px;                   /* how tall the header bar is */
+  --side-space: 62px;                      /* empty space at the left/right edges */
+  --section-gap: 96px;                     /* space above AND below each divider line */
+
+  --font-logo: "Island Moments", "Brush Script MT", cursive;   /* the script "RSR" logo */
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* everything else */
+  /* In font lists, the browser uses the first one available,
+     so the later ones are backups. */
+}
+
+
+/* =====================================================================
+   BASICS (apply to the whole page)
+   ===================================================================== */
+
+/* Makes width/height include padding and borders, so sizes add up
+   the way you'd expect. Almost every website does this. */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Browsers add a small default margin around the page; remove it */
+html, body { margin: 0; padding: 0; }
+
+/* Menu clicks glide down to a section instead of jumping instantly */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-ui);   /* default font */
+  color: var(--white);           /* default text color */
+  background: var(--page-dark);  /* page background color */
+  min-height: 100vh;             /* at least one full screen tall */
+}
+
+/* Photos never spill wider than the box they're in */
+img { display: block; max-width: 100%; }
+
+/* Links use the same color as the text around them (not default blue) */
+a { color: inherit; }
+
+/* When the menu jumps to a section, stop the pinned header from
+   covering the top of it (leave room the height of the header) */
+main > section { scroll-margin-top: var(--header-height); }
+
+/* Text that's hidden on screen but still read aloud by screen readers */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* White outline that shows what's selected when someone uses the
+   Tab key instead of a mouse */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;   /* gap between the element and the outline */
+}
+
+
+/* =====================================================================
+   DIVIDERS (the lines between sections)
+   ===================================================================== */
+.divider {
+  border: 0;                                   /* remove the browser's default line style */
+  height: 1px;                                 /* line thickness: try 2px for bolder */
+  background: var(--divider-color);            /* line color (set at the top of this file) */
+  margin: var(--section-gap) var(--side-space);/* space above/below, then left/right */
+}
+
+
+/* =====================================================================
+   HEADER (logo + menu pinned to the top)
+   ===================================================================== */
+.site-header {
+  position: fixed;               /* stays at the top while you scroll */
+  top: 0; left: 0; right: 0;     /* stretched across the full width */
+  z-index: 50;                   /* sits above everything else (higher = more on top) */
+  height: var(--header-height);
+  display: flex;                 /* puts the logo and menu side by side… */
+  align-items: center;           /* …centered vertically… */
+  justify-content: space-between;/* …logo far left, menu far right */
+  padding: 0 var(--side-space) 0 57px; /* space inside: top, right, bottom, left */
+  transition: background-color 0.3s ease; /* the green bar fades in smoothly */
+}
+
+/* The green bar. It's off on Home so the photo stays clean;
+   js/main.js adds the "bar" class once you scroll past Home. */
+.site-header.bar {
+  background: var(--header-green);
+  -webkit-backdrop-filter: blur(6px);  /* blurs what's behind the bar (Safari) */
+  backdrop-filter: blur(6px);          /* same, for other browsers */
+}
+
+/* The "RSR" logo */
+.logo {
+  font-family: var(--font-logo);
+  font-size: 60px;
+  line-height: 1;
+  text-decoration: none;   /* no underline */
+}
+
+/* The row of menu links */
+.nav-list {
+  display: flex;      /* side by side */
+  gap: 56px;          /* space between the links */
+  list-style: none;   /* no bullet points */
+  margin: 0;
+  padding: 0;
+}
+
+/* Each menu link */
+.nav-list a {
+  position: relative;      /* lets the underline (below) be placed relative to the link */
+  display: inline-block;
+  padding: 6px 0;          /* a little space above/below, so it's easier to click */
+  font-size: 20px;
+  text-decoration: none;   /* no default underline (we draw our own) */
+}
+
+/* THE WHITE UNDERLINE. ::after adds an extra, empty piece right after
+   each link's text, which we turn into a thin white line. */
+.nav-list a::after {
+  content: "";                 /* required for ::after to show at all */
+  position: absolute;
+  left: 0; right: 0;           /* as wide as the word */
+  bottom: 0;                   /* sits at the bottom of the link */
+  height: 1px;                 /* thickness of the underline */
+  background: var(--white);    /* color of the underline */
+  transform: scaleX(0);        /* squished to zero width = hidden */
+  transform-origin: left;      /* when it grows, it grows from the left */
+  transition: transform 0.25s ease; /* how fast it slides in */
+}
+
+/* Show the underline (full width) under:
+     - the section you're currently on ([aria-current], set by js/main.js)
+     - any link you hover over with the mouse
+     - any link selected with the Tab key */
+.nav-list a[aria-current]::after,
+.nav-list a:hover::after,
+.nav-list a:focus-visible::after { transform: scaleX(1); }
+
+/* The ☰ button. Hidden on big screens; shown on phones (see the
+   PHONES section at the bottom). */
+.menu-toggle {
+  display: none;
+  width: 48px; height: 48px;   /* big enough to tap easily */
+  border: 0; padding: 0;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;             /* hand cursor on hover */
+}
+
+
+/* =====================================================================
+   HOME: the big photo section
+   ===================================================================== */
+.hero {
+  position: relative;          /* lets the sidebar and headline be placed inside it */
+  /* Height: the full screen, but never shorter than the Figma frame's
+     shape (1024 tall for every 1440 wide = 71.11% of the width).
+     This keeps the photo cropped exactly like the design on wide screens. */
+  min-height: max(100vh, 71.11vw);
+
+  /* THE HOME PHOTO. The photo itself is set in index.html from the content
+     file (_data/site.yml → home → image). Blue shows if it's missing.
+     "center top" = always keep the TOP of the photo in view (so his hair
+     is never cut off, like in Figma). If the window is wider than the
+     photo's shape, the bottom gets trimmed instead; if it's narrower,
+     the sides get trimmed evenly.
+     cover = stretch to fill the area without distorting it. */
+  background-color: #3f7fd6;
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* The headline block, placed where it is in Figma:
+   its top 36.9% of the way down the photo, 202px from the left.
+   To move it: change "top" (bigger % = lower) or "left". */
+.hero-text {
+  position: absolute;
+  top: 36.9%;
+  left: 202px;
+  right: 64px;
+}
+
+/* "MY NAME IS RIDGE!!!" */
+.hero h1 {
+  margin: 0;
+  font-size: clamp(44px, 7vw, 100px); /* min 44px, grows with screen, max 100px */
+  font-weight: 700;                   /* bold (400 = normal, 800 = extra bold) */
+  line-height: 1.2;                   /* space between lines if it wraps */
+  text-transform: uppercase;          /* forces ALL CAPS (delete this line for normal case) */
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.18); /* soft shadow so text reads on bright photos */
+}
+
+/* "Photographer" */
+.hero p {
+  margin: -6px 0 0;                    /* pulls it slightly closer to the headline */
+  font-size: clamp(30px, 4.2vw, 60px);
+  font-weight: 700;
+  line-height: 1.2;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* LEFT SIDEBAR (line, icons, line) */
+.social {
+  position: absolute;          /* placed inside the Home section… */
+  top: 88px;                   /* …starting just under the logo… */
+  bottom: 71px;                /* …and ending near the bottom */
+  left: 42px;                  /* distance from the left edge */
+  width: 40px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;      /* stacked top to bottom */
+  align-items: center;
+  gap: 24px;                   /* space between the lines and the icons */
+}
+
+/* The two vertical lines. flex: 1 makes them stretch to fill the leftover height. */
+.social .line { flex: 1; width: 1px; background: var(--white); }
+
+/* The three icons, stacked */
+.social ul {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column; gap: 22px;
+}
+
+/* Each icon's clickable area */
+.social a {
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Hover effect: grow slightly and fade a little */
+.social a:hover { transform: scale(1.1); opacity: 0.85; }
+
+/* Icon size */
+.social svg { width: 36px; height: 36px; }
+
+
+/* =====================================================================
+   SECTION TITLES ("Portfolio")
+   ===================================================================== */
+.section-title {
+  margin: 0 0 24px;    /* space below the title */
+  font-size: 48px;
+  font-weight: 700;
+}
+
+
+/* =====================================================================
+   ABOUT
+   ===================================================================== */
+
+/* The big photo box.
+   It keeps the same shape as in the Figma design (1407 wide × 764 tall),
+   so the photo crop and the text position match the design at any
+   screen width. */
+.about-photo {
+  position: relative;          /* lets the text be placed at an exact spot inside it */
+  margin: 0 15px;              /* small gap on the left and right */
+  aspect-ratio: 1407 / 764;    /* the box's shape (width / height) from Figma */
+  /* The photo and which part stays in view (top / center / bottom) are set
+     in index.html from the content file (about → image, image_focus).
+     "bottom" matches the Figma crop. */
+  background-position: center bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* The text on top of the photo, placed where it is in Figma:
+   its top edge 59.6% of the way down the photo, centered left-to-right.
+   To move it: change "top" (bigger % = lower) or "left" (bigger % = further right). */
+.about-intro {
+  position: absolute;
+  top: 59.6%;
+  left: 50%;
+  transform: translateX(-50%); /* centers the text on the "left" point */
+  width: max-content;          /* keeps each line on one line */
+  max-width: 90%;
+  text-align: center;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);  /* shadow so it reads on the photo */
+}
+
+/* "Hi guys :D". Sizes use vw (% of screen width) so the text grows and
+   shrinks with the photo and stays in the same spot. 6.67vw = 96px on a
+   1440px-wide screen, the size in Figma. */
+.about-intro h2 {
+  margin: 0;
+  font-family: "Timmana", var(--font-ui);
+  font-size: 6.67vw;
+  font-weight: 400;
+  line-height: 1.6;            /* matches the text box height in Figma */
+}
+
+/* "Here's a brief description...". 2.5vw = 36px on a 1440px screen. */
+.about-intro p {
+  margin: -0.55em 0 0;         /* pulls it up to sit right under "Hi guys" like in Figma */
+  font-family: "Forum", Georgia, serif;
+  font-size: 2.5vw;
+  line-height: 1.1;
+  white-space: pre-line;       /* keeps the line break typed in the HTML */
+}
+
+/* The text columns under the photo. However many there are (set on the
+   admin page), they share the width equally. */
+.about-columns {
+  display: flex;                                /* side by side… */
+  gap: 48px;                                    /* …with space between them */
+  padding: 72px var(--side-space) 0;            /* top, left/right, bottom */
+}
+
+/* Each column gets an equal share of the width */
+.about-columns > div { flex: 1 1 0; min-width: 0; }
+
+/* Column titles */
+.about-columns h3 {
+  margin: 0 0 16px;
+  font-family: "Lato", var(--font-ui);
+  font-size: 24px;
+  font-weight: 400;
+  text-align: center;
+}
+
+/* Column text */
+.about-columns p {
+  margin: 0;
+  font-family: "Montserrat", var(--font-ui);
+  font-size: 20px;
+  line-height: 32px;   /* space between lines of text */
+  text-align: center;
+}
+
+
+/* =====================================================================
+   SERVICES
+   On big screens each package is laid out exactly like the Figma
+   design: things are placed by percentage inside each card, and text
+   sizes use "cqw" (% of the card's width), so the whole card scales
+   up and down together without anything moving out of place.
+   (On phones it switches to a simple stacked layout; see the PHONES
+   section at the bottom of this file.)
+   ===================================================================== */
+
+/* The centered column everything sits in. It's 92% of the screen wide
+   (a 4% margin on each side), up to 1720px on very big monitors.
+   Everything inside scales with it.
+   To change: edit 4vw (side margins) or 1720px (maximum width). */
+.svc-wrap {
+  width: min(1720px, 100% - 2 * 4vw);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;                       /* space between the intro, the row, and Graduation */
+}
+
+/* INTRO BOX */
+.svc-intro {
+  min-height: 250px;
+  padding: 22px 8%;
+  background: #272727;             /* dark grey box (sharp corners, like Figma) */
+  text-align: center;
+}
+.svc-intro h2 {
+  margin: 0 0 14px;
+  font-family: "Raleway", var(--font-ui);
+  font-size: 36px;
+  font-weight: 400;
+}
+.svc-intro p {
+  margin: 0;
+  font-family: "Lora", Georgia, serif;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+/* ROW with Professional (465 wide) and Casual (637 wide), 80px apart.
+   "fr" splits the space in that ratio so both stay the same height. */
+.svc-row {
+  display: grid;
+  grid-template-columns: 465fr 637fr;
+  column-gap: 6.77%;               /* 80px at full size */
+}
+
+/* SHARED CARD SETTINGS */
+.svc-card {
+  position: relative;              /* children are placed at exact spots inside */
+  container-type: inline-size;     /* lets text sizes use cqw (% of this card's width) */
+  overflow: hidden;
+  color: var(--white);
+}
+
+/* Every element inside a card is placed by "left" and "top" (below) */
+.svc-card > * { position: absolute; margin: 0; }
+
+/* Package names ("Professional Package", etc.) */
+.svc-name {
+  font-family: "Radley", Georgia, serif;
+  font-weight: 400;
+  color: #d9d9d9;                  /* light grey */
+  line-height: 1.15;
+  white-space: nowrap;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);   /* keeps it readable on photos */
+}
+
+/* "from {some price}". The font in Figma (SeoulHangang CL) isn't on
+   Google Fonts, so a similar one (Nanum Myeongjo) is used instead. */
+.svc-price, .svc-note {
+  font-family: "SeoulHangang CL", "Nanum Myeongjo", Georgia, serif;
+  color: #d9d9d9;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* Package descriptions */
+.svc-desc { line-height: 1.35; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35); }
+
+/* "BOOK A SESSION" BUTTONS: light grey, turning dark grey on hover
+   (both colors come from the design) */
+.svc-book {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;                /* sharp corners, like Figma (try 19px for rounded) */
+  background: #b9b9b9;
+  color: #272727;
+  font-family: "Montserrat Alternates", var(--font-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.svc-book:hover,
+.svc-book:focus-visible { background: #272727; color: var(--white); }
+
+/* ---------- 1. PROFESSIONAL (465 × 701 in Figma) ---------- */
+.svc-pro {
+  aspect-ratio: 465 / 701;         /* the card's shape (width / height) */
+  /* The photo is set in index.html from the content file */
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.svc-pro .svc-name  { left: 2.6%;  top: 2.1%;  font-size: 8.6cqw; }   /* 40px at full size */
+.svc-pro .svc-price { left: 4%;    top: 8.8%;  font-size: 4.3cqw; }   /* 20px */
+.svc-pro .svc-desc  { left: 3.9%;  top: 78.9%; width: 92.5%; text-align: center;
+                      font-family: "Radley", Georgia, serif; font-size: 3.44cqw; }  /* 16px */
+.svc-pro .svc-book  { left: 32.3%; top: 89.9%; width: 35.7%; height: 6.6%; font-size: 3.44cqw; }
+
+/* ---------- 2. CASUAL (637 × 701 in Figma) ---------- */
+.svc-casual {
+  aspect-ratio: 637 / 701;
+  background: #3b6c66;             /* teal */
+}
+.svc-casual .svc-name  { left: 3.8%;  top: 13.3%; font-size: 6.28cqw; }  /* 40px */
+.svc-casual .svc-price { left: 4.8%;  top: 20%;   font-size: 3.14cqw; }  /* 20px */
+.svc-casual img        { object-fit: cover; }   /* fill each photo box without stretching */
+.svc-casual .svc-photo-a { left: 57.9%; top: 2.1%;  width: 39.1%; height: 45.5%; }  /* top-right */
+.svc-casual .svc-photo-b { left: 3.8%;  top: 38.2%; width: 39.2%; height: 53.5%; }  /* bottom-left */
+.svc-casual .svc-desc  { left: 48.4%; top: 57.1%; width: 42.7%;
+                         font-family: "Montserrat Alternates", var(--font-ui); font-size: 2.51cqw; } /* 16px */
+.svc-casual .svc-book  { left: 56.7%; top: 86.6%; width: 26.1%; height: 6.6%; font-size: 2.51cqw; }
+
+/* ---------- 3. GRADUATION (1182 × 736 in Figma) ---------- */
+.svc-grad {
+  aspect-ratio: 1182 / 736;
+  background-size: cover;            /* photo set in index.html */
+  background-repeat: no-repeat;
+}
+.svc-grad .svc-name  { left: 1.6%;  top: 2.4%;  font-size: 4.74cqw; }  /* 56px */
+.svc-grad .svc-price { left: 2.1%;  top: 11.4%; font-size: 2.37cqw; }  /* 28px */
+.svc-grad .svc-note  { left: 3.6%;  top: 30.8%; width: 28.7%; font-size: 2.37cqw; line-height: 1.25; }
+.svc-grad .svc-desc  { left: 69.6%; top: 36.7%; width: 30.2%;
+                       font-family: "Montserrat Alternates", var(--font-ui); font-size: 1.69cqw; } /* 20px */
+.svc-grad .svc-book  { left: 77.7%; top: 74.2%; width: 14%; height: 6.25%; font-size: 1.35cqw; }
+
+
+/* =====================================================================
+   PORTFOLIO: the photo wall
+   ===================================================================== */
+#portfolio { padding: 0 var(--side-space); }
+
+/* CATEGORY FILTER BUTTONS ("All", "Wildlife", ...) */
+.filters {
+  display: flex;
+  flex-wrap: wrap;               /* wraps onto a second line if there are many */
+  gap: 10px;
+  margin: 0 0 28px;
+}
+
+.filter-btn {
+  min-height: 44px;              /* big enough to tap */
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 0;              /* sharp corners, matching the Services buttons */
+  background: transparent;
+  color: var(--white);
+  font: 16px var(--font-ui);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.filter-btn:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* The selected filter: solid white with dark text */
+.filter-btn[aria-pressed="true"] { background: var(--white); color: #1a1a1a; }
+
+/* The wall. column-count splits photos into columns like a newspaper,
+   so photos of different heights fit together (a "masonry" layout). */
+.gallery {
+  column-count: 4;     /* number of columns on big screens */
+  column-gap: 21px;    /* space between columns */
+}
+
+/* Each photo's clickable box */
+.gallery-item {
+  display: block;
+  width: 100%;
+  margin: 0 0 21px;     /* space below each photo (match column-gap for even spacing) */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;      /* magnifying-glass cursor */
+  break-inside: avoid;  /* never split a photo across two columns */
+  overflow: hidden;     /* hides the zoomed edges during the hover effect */
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;         /* keeps each photo's original shape */
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+/* Hover effect: zoom in 3% and brighten a little */
+.gallery-item:hover img { transform: scale(1.03); filter: brightness(1.06); }
+
+/* Photos outside the chosen category are hidden (js/main.js sets "hidden") */
+.gallery-item[hidden] { display: none; }
+
+/* Photos fade in when a filter is chosen */
+.gallery-item.fade-in { animation: fadeIn 0.35s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+
+/* =====================================================================
+   FULL-SCREEN PHOTO VIEWER ("lightbox")
+   ===================================================================== */
+
+/* The dark screen that covers everything */
+.lightbox {
+  position: fixed;
+  inset: 0;                          /* covers the whole screen */
+  z-index: 100;                      /* above everything, including the header */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;                         /* space between the arrows and the photo */
+  padding: 24px 16px;
+  background: rgba(0, 0, 0, 0.92);   /* almost-black, slightly see-through */
+}
+
+/* Fully hidden while it has the "hidden" attribute */
+.lightbox[hidden] { display: none; }
+
+/* Holds the photo and the counter */
+.lightbox figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: min(1200px, 100%);
+}
+
+/* The big photo: as large as fits, never cropped or stretched */
+.lightbox img {
+  max-width: 100%;
+  max-height: calc(100vh - 110px);   /* screen height minus room for the counter */
+  object-fit: contain;
+}
+
+/* The "3 / 14" counter */
+.lightbox figcaption { font-size: 14px; color: #d4d4d4; }
+
+/* Round arrow and close buttons */
+.lb-btn {
+  flex-shrink: 0;                    /* don't let them get squished */
+  width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;                /* 50% = perfect circle */
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--white);
+  cursor: pointer;
+}
+.lb-btn:hover { background: rgba(255, 255, 255, 0.15); }
+
+/* The ✕ goes in the top-right corner */
+.lb-close { position: absolute; top: 20px; right: 20px; }
+
+
+/* =====================================================================
+   CONTACT
+   ===================================================================== */
+
+/* Photo and form side by side */
+.contact {
+  display: flex;
+  flex-wrap: wrap;             /* lets the form drop below the photo on small screens */
+  align-items: center;
+  gap: 81px;                   /* space between photo and form */
+  padding: 0 var(--side-space) 96px 24px; /* top, right, bottom, left */
+}
+
+/* The photo */
+.contact-photo {
+  flex: 0 1 512px;             /* ideal width 512px, can shrink if needed */
+  aspect-ratio: 512 / 910;     /* tall shape from the design */
+  max-height: calc(100vh - 140px);
+  object-fit: cover;           /* crops to fill the shape without stretching */
+}
+
+/* The grey form panel */
+.contact-form {
+  flex: 1 1 520px;             /* takes the remaining space */
+  max-width: 742px;
+  display: flex;
+  flex-direction: column;      /* fields stacked top to bottom */
+  gap: 20px;                   /* space between fields */
+  padding: 40px 35px 36px;
+  border-radius: 19px;         /* rounded corners */
+  background: var(--form-box);
+  font-family: "Poppins", var(--font-ui);
+  font-style: italic;
+}
+
+/* "Contact" title inside the form */
+.contact-form h2 { margin: 0 0 4px; font-size: 32px; font-style: normal; }
+
+/* Each label + box pair */
+.field { display: flex; flex-direction: column; gap: 4px; }
+
+/* Labels ("Name *", etc.) */
+.field label { font-size: 20px; }
+
+/* The boxes you type in */
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 6px 11px;                    /* space between the text and the box edge */
+  border: 1px solid var(--input-line);  /* the thin grey outline */
+  border-radius: 0;                     /* square corners */
+  background: transparent;
+  color: var(--white);
+  font: italic 16px "Poppins", var(--font-ui);
+}
+
+/* The message box: taller, and can be dragged taller (not wider) */
+.field textarea { min-height: 100px; resize: vertical; }
+
+/* Grey hint text ("Your name...") */
+.field input::placeholder,
+.field textarea::placeholder { color: rgba(255, 255, 255, 0.75); }
+
+/* Outline turns white while you're typing in a box */
+.field input:focus,
+.field textarea:focus { border-color: var(--white); outline: none; }
+
+/* Red outline on problem fields, but only after someone tries to send
+   (js/main.js adds the "tried" class) */
+.contact-form.tried .field input:invalid,
+.contact-form.tried .field textarea:invalid { border-color: #ff8a80; }
+
+/* The green "Send message" button */
+.send-btn {
+  align-self: flex-start;      /* sits on the left instead of stretching full width */
+  min-height: 48px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 999px;        /* very round = pill shape */
+  background: rgb(72, 136, 78);/* same green as the header, but solid */
+  color: var(--white);
+  font: 600 18px "Poppins", var(--font-ui);
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+.send-btn:hover { filter: brightness(1.12); }          /* slightly lighter on hover */
+.send-btn:disabled { opacity: 0.6; cursor: wait; }     /* faded while sending */
+
+/* The message line under the button */
+.form-status { margin: 0; min-height: 1.5em; font-style: normal; font-size: 16px; }
+.form-status.ok { color: #9be7a3; }      /* green for "Thanks!" */
+.form-status.error { color: #ffb4ab; }   /* pink-red for problems */
+
+
+/* =====================================================================
+   SMALLER SCREENS
+   "@media (max-width: 1100px)" means: only use these rules when the
+   window is 1100px wide or narrower. They override the rules above.
+   ===================================================================== */
+
+/* TABLETS and small laptops */
+@media (max-width: 1100px) {
+  .gallery { column-count: 3; }    /* 3 photo columns instead of 4 */
+  .about-columns {                 /* About columns stack into one */
+    flex-direction: column;
+    max-width: 680px;
+    margin: 0 auto;                /* centered */
+  }
+}
+
+/* PHONES */
+@media (max-width: 900px) {
+  :root {
+    --header-height: 72px;         /* shorter header */
+    --side-space: 16px;            /* less empty space at the edges */
+    --section-gap: 56px;           /* less space around dividers */
+  }
+
+  .site-header { padding: 0 16px 0 20px; }
+  .logo { font-size: 48px; }
+
+  /* Show the ☰ button */
+  .menu-toggle { display: flex; align-items: center; justify-content: center; }
+
+  /* The menu becomes a dropdown under the header, hidden until ☰ is tapped */
+  .nav-list {
+    display: none;
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;        /* links stacked */
+    gap: 0;
+    padding: 8px 24px 20px;
+    background: rgba(26, 26, 26, 0.96);
+  }
+  .nav-list.open { display: flex; }  /* shown when js/main.js adds "open" */
+  .nav-list a { padding: 12px 0; }   /* bigger tap targets */
+
+  /* Sidebar becomes a row of icons at the bottom-left, without the lines */
+  .social { top: auto; bottom: 16px; left: 16px; width: auto; flex-direction: row; }
+  .social .line { display: none; }
+  .social ul { flex-direction: row; }
+  .social svg { width: 30px; height: 30px; }
+
+  .hero-text { left: 24px; right: 24px; }  /* headline uses the full width on phones */
+  .section-title { font-size: 36px; }
+  /* About photo on phones: a taller box (4:5), and the text moves to the
+     bottom of the photo with fixed sizes so it stays readable.
+     "38% bottom" keeps his face in view when the sides get trimmed. */
+  .about-photo { margin: 0; aspect-ratio: 4 / 5; background-position: 38% bottom; }
+  .about-intro { top: auto; bottom: 20px; }
+  .about-intro h2 { font-size: 48px; line-height: 1.3; }
+  .about-intro p { font-size: 20px; margin-top: 0; }
+  .about-columns { padding-top: 48px; }
+
+  /* SERVICES on phones: everything stacks in a simple column instead
+     of being placed at exact spots */
+  .svc-wrap { gap: 24px; }
+  .svc-intro { min-height: 0; padding: 20px; }
+  .svc-intro h2 { font-size: 28px; }
+  .svc-intro p { font-size: 18px; }
+  .svc-row { grid-template-columns: 1fr; row-gap: 24px; }
+  .svc-card { aspect-ratio: auto; display: flex; flex-direction: column; gap: 10px; padding: 20px; }
+  /* ".svc-card .something" is written this way so these phone rules win
+     over the more specific desktop rules above */
+  .svc-card .svc-name, .svc-card .svc-price, .svc-card .svc-note,
+  .svc-card .svc-desc, .svc-card .svc-book,
+  .svc-card .svc-photo-a, .svc-card .svc-photo-b {
+    position: relative; left: auto; top: auto; z-index: 1;  /* back in normal order, above the shading */
+    width: auto; height: auto;
+  }
+  .svc-card .svc-name { font-size: 30px; white-space: normal; }
+  .svc-card .svc-price, .svc-card .svc-note { font-size: 17px; }
+  .svc-card .svc-desc { font-size: 16px; text-align: left; }
+  .svc-card .svc-book { align-self: flex-start; min-height: 44px; padding: 0 22px; font-size: 16px; }
+  .svc-pro, .svc-grad { min-height: 520px; justify-content: flex-end; }  /* text at the bottom of the photo */
+  .svc-pro::before, .svc-grad::before {   /* darken the bottom so text reads on the photo */
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 30%, rgba(0, 0, 0, 0.65));
+  }
+  .svc-card .svc-photo-a, .svc-card .svc-photo-b { width: 100%; height: 320px; }
+
+  .gallery { column-count: 2; column-gap: 12px; }  /* 2 photo columns */
+  .gallery-item { margin-bottom: 12px; }
+
+  .contact { padding: 0 16px 56px; gap: 32px; justify-content: center; }
+  .contact-photo { flex-basis: 100%; max-height: 420px; aspect-ratio: auto; } /* photo on top, full width */
+  .contact-form { padding: 28px 20px; }
+
+  /* Viewer arrows move to the bottom center so the photo gets the full width */
+  .lb-btn { width: 44px; height: 44px; }
+  .lb-prev, .lb-next { position: absolute; bottom: 20px; }
+  .lb-prev { left: calc(50% - 56px); }
+  .lb-next { right: calc(50% - 56px); }
+}
+
+/* Some people turn off animations in their computer/phone settings
+   (e.g. motion sickness). This respects that. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}

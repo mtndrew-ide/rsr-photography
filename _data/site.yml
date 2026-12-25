@@ -1,0 +1,148 @@
+# =====================================================================
+# RSR PHOTOGRAPHY: ALL THE WEBSITE'S CONTENT
+# ---------------------------------------------------------------------
+# Every word, photo and link on the site comes from this file.
+# The easiest way to edit it is the admin page (Pages CMS), which shows
+# these as simple forms. If you edit it by hand:
+#   - Text goes inside "double quotes".
+#   - Lines starting with # are comments (ignored).
+#   - Indentation (spaces at the start of a line) matters: keep it lined up.
+#   - Photo paths point at files in the images/ folder.
+# =====================================================================
+
+# ---------- Whole site ----------
+site:
+  logo: "RSR"                                   # the script text in the top-left corner
+  tab_title: "RSR Photography"                  # text on the browser tab
+  description: "RSR Photography: portfolio, services and contact."   # shown in Google results
+
+# ---------- Menu button labels ----------
+menu:
+  home: "Home"
+  about: "About"
+  services: "Services"
+  portfolio: "Portfolio"
+  contact: "Contact"
+
+# ---------- Social links (the icons on the left of the Home photo) ----------
+links:
+  gallery: "#portfolio"                         # first icon (picture). "#portfolio" jumps down the page
+  youtube: "https://www.youtube.com/"
+  instagram: "https://www.instagram.com/"
+
+# ---------- HOME ----------
+home:
+  image: "/images/hero.jpg"
+  headline: "MY NAME IS RIDGE!!!"
+  subtitle: "Photographer"
+
+# ---------- ABOUT ----------
+about:
+  image: "/images/about.jpg"
+  image_focus: "bottom"                         # which part of the photo stays in view: top / center / bottom
+  heading: "Hi guys :D"
+  intro: |-
+    Here’s a brief description
+    about me...I think.
+  columns:
+    - title: "Fun Facts About Me!"
+      text: "I’m like...a UC Davis student dude...and like...I’m a Computer Science major because computers are really cool and stuff...I’m also like...a big Poker fan...and I’m hardstuck Platinum in the hit game Valorant...cybersecurity is *burps* frickin’ awesome...dude."
+    - title: "Why I HATE Photography"
+      text: "Dude...like...frickin’ photography is wild, man...like...why would you even bother spending, like...frickin’...$2000 or whateva’...on cameras n’ equipment n’ crap...when you can just AI generate a photo...it’s frickin’ stupid, man..."
+    - title: "My Work"
+      text: "Listen, dude...I’m just, gonna like...bring a positive and enthusiastic vibe wherever I go...so like...if you’re gonna be super serious...I might not be that dude for you...bro...because, like...I’m gonna bring my frickin’ A-game to this kinda crap..."
+
+# ---------- SERVICES ----------
+services:
+  heading: "Services, Pricing, & Packages"
+  intro: "Bro...like, there’s different types of services n’ stuff that I give...and that’s gonna cost you bro! I mean...like...you wouldn’t pay the same frickin’ price for a wedding as you would a casual photoshoot..."
+  button: "Book a session"                       # label on all three booking buttons
+
+  # Left card: text sits on top of the photo
+  package_1:
+    name: "Professional Package"
+    price: "from {some price}"
+    description: "This is for... if you’re, like...having some kind of formal event or somethin’, dude...and like...want to have some professional shots of you...man."
+    image: "/images/services/svc-professional.jpg"
+    image_focus: "center"
+
+  # Right panel: teal box with two photos
+  package_2:
+    name: "Casual Package"
+    price: "from {some price}"
+    description: "I get it, bro! You’re...like...lookin’ for something casual, and that’s suuuuper sweet! This’ll pro’ly be cheaper than...like...that professional package. You just want somethin’ casual, but somethin’ that makes you really stand out, I’m ya man!"
+    image_top: "/images/services/svc-casual-2.jpg"
+    image_top_description: "Photographer looking out at the ocean"
+    image_bottom: "/images/services/svc-casual.jpg"
+    image_bottom_description: "Person carrying a guitar case at night"
+
+  # Bottom: wide photo card
+  package_3:
+    name: "Graduation Package"
+    price: "from {some price}"
+    note: "*this is just a placeholder image. I don’t have any graduation photos lol. Tbf I could’ve just snatched some photos online, but whatever. Merry Christmas"
+    description: "Bro...you’re gonna, like...frickin’ graduation! That’s totally...like, rad, man! You’re gonna need a dude that’ll really get the job done and make it, like...memorable, dude! And if memorable is what you’re lookin’ for, leave it to me!"
+    image: "/images/services/svc-graduation.jpg"
+    image_focus: "center"
+
+# ---------- PORTFOLIO ----------
+# Photos are grouped into categories. Each category becomes a filter
+# button above the photo wall ("All" shows everything). A category with
+# no photos is hidden automatically. Photos appear in the order listed.
+portfolio:
+  heading: "Portfolio"
+  all_label: "All"
+  categories:
+    - name: "Wildlife"
+      photos:
+        - image: "/images/portfolio/photo-01.jpg"
+          description: "Avocet standing in the sand"
+        - image: "/images/portfolio/photo-02.jpg"
+          description: "Black-necked stilt by the water"
+        - image: "/images/portfolio/photo-04.jpg"
+          description: "Grey cat resting"
+        - image: "/images/portfolio/photo-06.jpg"
+          description: "Rabbit in the brush"
+        - image: "/images/portfolio/photo-07.jpg"
+          description: "Squirrel on a branch"
+        - image: "/images/portfolio/photo-10.jpg"
+          description: "Squirrel eating in the grass"
+    - name: "Bugs & Blooms"
+      photos:
+        - image: "/images/portfolio/photo-03.jpg"
+          description: "Grasshopper on a wooden plank"
+        - image: "/images/portfolio/photo-05.jpg"
+          description: "Bee on a red flower"
+        - image: "/images/portfolio/photo-13.jpg"
+          description: "Bee on pink blossoms"
+        - image: "/images/portfolio/photo-14.jpg"
+          description: "Bumblebee on purple lupine"
+    - name: "Ocean"
+      photos:
+        - image: "/images/portfolio/photo-09.jpg"
+          description: "Sea anemones"
+        - image: "/images/portfolio/photo-12.jpg"
+          description: "Jellyfish in deep blue water"
+    - name: "Scenery"
+      photos:
+        - image: "/images/portfolio/photo-08.jpg"
+          description: "Sunset over the ocean"
+        - image: "/images/portfolio/photo-11.jpg"
+          description: "Street clock against a blue sky"
+
+# ---------- CONTACT ----------
+contact:
+  image: "/images/contact.jpg"
+  image_description: "The photographer taking a photo with his camera"
+  heading: "Contact"
+  name_label: "Name *"
+  name_placeholder: "Your name..."
+  email_label: "Email Address *"
+  email_placeholder: "Your email address..."
+  phone_label: "Phone Number (Optional)"
+  phone_placeholder: "Your phone number..."
+  message_label: "Message *"
+  message_placeholder: "Your message..."
+  button: "Send message"
+  # Paste the form ID from formspree.io here so messages reach your inbox
+  formspree_id: "YOUR_FORM_ID"
