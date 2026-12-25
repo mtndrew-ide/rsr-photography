@@ -1,0 +1,245 @@
+# =====================================================================
+# ADMIN PAGE SETUP (Pages CMS)
+# ---------------------------------------------------------------------
+# This file tells the admin page (app.pagescms.org) what Ridge can edit
+# and how each form looks. It doesn't change the website directly; it
+# edits _data/site.yml, which the website reads.
+#   name:   the item's name inside _data/site.yml (don't change these)
+#   label:  what the form calls it (safe to change)
+#   description: grey help text under the field (safe to change)
+#   type:   string = one line, text = a bigger box, image = photo picker,
+#           select = dropdown, object = a group of fields
+#   list: true = he can add, remove and reorder as many as he wants
+# =====================================================================
+
+# Where uploaded photos go: the images/ folder of the site
+media:
+  input: images
+  output: /images
+
+content:
+  - name: site
+    label: Website content
+    type: file
+    path: _data/site.yml
+    fields:
+
+      # ---------- Whole site ----------
+      - name: site
+        label: Site basics
+        type: object
+        fields:
+          - name: logo
+            label: Logo text
+            type: string
+            description: The script text in the top-left corner (currently "RSR").
+          - name: tab_title
+            label: Browser tab title
+            type: string
+          - name: description
+            label: Google description
+            type: string
+            description: The short summary Google may show in search results.
+
+      # ---------- Menu ----------
+      - name: menu
+        label: Menu button labels
+        type: object
+        fields:
+          - { name: home, label: Home button, type: string }
+          - { name: about, label: About button, type: string }
+          - { name: services, label: Services button, type: string }
+          - { name: portfolio, label: Portfolio button, type: string }
+          - { name: contact, label: Contact button, type: string }
+
+      # ---------- Links ----------
+      - name: links
+        label: Social links (icons on the Home photo)
+        type: object
+        fields:
+          - name: gallery
+            label: Picture icon link
+            type: string
+            description: 'Use "#portfolio" to jump to the Portfolio section, or paste a full link (e.g. Flickr, VSCO).'
+          - name: youtube
+            label: YouTube link
+            type: string
+            description: Paste the full link to the YouTube channel.
+          - name: instagram
+            label: Instagram link
+            type: string
+            description: Paste the full link to the Instagram profile.
+
+      # ---------- HOME ----------
+      - name: home
+        label: Home
+        type: object
+        fields:
+          - name: image
+            label: Background photo
+            type: image
+            description: A wide (landscape) photo works best. The top of the photo always stays in view.
+          - { name: headline, label: Big headline, type: string }
+          - { name: subtitle, label: Line under the headline, type: string }
+
+      # ---------- ABOUT ----------
+      - name: about
+        label: About
+        type: object
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            description: A wide (landscape) photo works best.
+          - name: image_focus
+            label: Which part of the photo stays in view
+            type: select
+            description: If the photo gets cut off in the wrong place, try another option.
+            options:
+              values: [top, center, bottom]
+          - { name: heading, label: Heading on the photo, type: string }
+          - name: intro
+            label: Text under the heading
+            type: text
+            description: Press Enter to start a new line.
+          - name: columns
+            label: Text columns
+            type: object
+            list: true
+            description: The columns under the photo. Three fit side by side on a computer screen.
+            fields:
+              - { name: title, label: Column title, type: string }
+              - { name: text, label: Column text, type: text }
+
+      # ---------- SERVICES ----------
+      - name: services
+        label: Services
+        type: object
+        fields:
+          - { name: heading, label: Section heading, type: string }
+          - { name: intro, label: Intro text, type: text }
+          - name: button
+            label: Booking button label
+            type: string
+            description: Used on all three packages.
+
+          - name: package_1
+            label: Package 1 (left, text on the photo)
+            type: object
+            fields:
+              - { name: name, label: Package name, type: string }
+              - name: price
+                label: Price
+                type: string
+                description: 'For example "from $150".'
+              - { name: description, label: Description, type: text }
+              - name: image
+                label: Photo
+                type: image
+                description: A tall (portrait) photo works best.
+              - name: image_focus
+                label: Which part of the photo stays in view
+                type: select
+                options:
+                  values: [top, center, bottom]
+
+          - name: package_2
+            label: Package 2 (right, teal panel)
+            type: object
+            fields:
+              - { name: name, label: Package name, type: string }
+              - { name: price, label: Price, type: string }
+              - { name: description, label: Description, type: text }
+              - name: image_top
+                label: Top-right photo
+                type: image
+              - name: image_top_description
+                label: Top-right photo description
+                type: string
+                description: A few words about the photo, for blind visitors and Google.
+              - name: image_bottom
+                label: Bottom-left photo
+                type: image
+                description: A tall (portrait) photo works best.
+              - name: image_bottom_description
+                label: Bottom-left photo description
+                type: string
+
+          - name: package_3
+            label: Package 3 (bottom, wide photo)
+            type: object
+            fields:
+              - { name: name, label: Package name, type: string }
+              - { name: price, label: Price, type: string }
+              - name: note
+                label: Note on the left
+                type: text
+                description: Leave empty to hide it.
+              - { name: description, label: Description, type: text }
+              - name: image
+                label: Photo
+                type: image
+                description: A wide (landscape) photo works best.
+              - name: image_focus
+                label: Which part of the photo stays in view
+                type: select
+                options:
+                  values: [top, center, bottom]
+
+      # ---------- PORTFOLIO ----------
+      - name: portfolio
+        label: Portfolio
+        type: object
+        fields:
+          - { name: heading, label: Section heading, type: string }
+          - name: all_label
+            label: '"All" button label'
+            type: string
+          - name: categories
+            label: Categories
+            type: object
+            list: true
+            description: Each category becomes a filter button. Drag to reorder. Empty categories are hidden automatically.
+            fields:
+              - name: name
+                label: Category name
+                type: string
+                description: 'For example "Nature", "City", "Portrait".'
+              - name: photos
+                label: Photos
+                type: object
+                list: true
+                description: Add as many as you like. They appear in this order.
+                fields:
+                  - name: image
+                    label: Photo
+                    type: image
+                  - name: description
+                    label: Photo description
+                    type: string
+                    description: A few words about the photo, for blind visitors and Google.
+
+      # ---------- CONTACT ----------
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            description: A tall (portrait) photo works best.
+          - { name: image_description, label: Photo description, type: string }
+          - { name: heading, label: Form heading, type: string }
+          - { name: name_label, label: Name label, type: string }
+          - { name: name_placeholder, label: Name hint text, type: string }
+          - { name: email_label, label: Email label, type: string }
+          - { name: email_placeholder, label: Email hint text, type: string }
+          - { name: phone_label, label: Phone label, type: string }
+          - { name: phone_placeholder, label: Phone hint text, type: string }
+          - { name: message_label, label: Message label, type: string }
+          - { name: message_placeholder, label: Message hint text, type: string }
+          - { name: button, label: Send button label, type: string }
+          - name: formspree_id
+            label: Formspree form ID
+            type: string
+            description: 'From formspree.io (looks like "xyzabcd"). Until it''s set, the form says it isn''t connected yet.'

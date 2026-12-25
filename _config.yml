@@ -1,0 +1,14 @@
+# =====================================================================
+# GitHub Pages settings
+# GitHub Pages uses a tool called Jekyll to build the site: it reads
+# _data/site.yml and fills in the index.html template.
+# =====================================================================
+
+title: RSR Photography
+
+# Files in the repository that should NOT become part of the website
+exclude:
+  - README.md
+  - SETUP-GUIDE.md
+  - preview.py
+  - _site
