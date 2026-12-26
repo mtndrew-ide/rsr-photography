@@ -1,7 +1,7 @@
 # =====================================================================
 # ADMIN PAGE SETUP (Pages CMS)
 # ---------------------------------------------------------------------
-# This file tells the admin page (app.pagescms.org) what Ridge can edit
+# This file tells the admin page (app.pagescms.org) what you can edit
 # and how each form looks. It doesn't change the website directly; it
 # edits _data/site.yml, which the website reads.
 #   name:   the item's name inside _data/site.yml (don't change these)
