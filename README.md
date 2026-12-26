@@ -11,7 +11,7 @@
 | `css/style.css` | How everything **looks**: colors, fonts, sizes, spacing. |
 | `js/main.js` | How things **behave**: menu, scrolling underline, portfolio filters, photo viewer, booking buttons, contact form. |
 | `images/` | All the photos. New uploads from the admin page land here too. |
-| `.pages.yml` | Sets up the **admin page** (which fields Ridge can edit). |
+| `.pages.yml` | Sets up the **admin page** (which fields you can edit). |
 | `_config.yml` | GitHub Pages settings. |
 | `preview.py` | Shows the site on your own computer (see SETUP-GUIDE.md). |
 
